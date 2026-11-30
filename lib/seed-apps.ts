@@ -438,4 +438,22 @@ export const SEED_APPS: AppData[] = [
     developer_specialty: "糖尿病内分泌代謝内科",
     access_count: 0,
   },
+  {
+    id: "16",
+    slug: "mineral-map",
+    name: "ミネラル・マップ",
+    tagline: "FGF23・PTH・ビタミンDの関係が動く図でわかる",
+    description:
+      "Ca・Pの調節と、くる病・骨軟化症・低リン血症のしくみを動く図で学ぶ医療者向けの学習アプリ。PTH・活性型ビタミンD・FGF23の「＋アクセル／−ブレーキ」の関係をループで再生でき、臓器の地図の上をCa・Pやホルモンが流れます。XLH・腫瘍性骨軟化症・静注鉄による低P・Fanconi症候群など14疾患を「どこが壊れたか」で表示し、低リン血症の鑑別フロー、TmP/GFR計算、検査値クイズも収録。",
+    price: 0,
+    category: ["diabetes-endocrine", "resident"],
+    app_url: "https://mineral-map-nine.vercel.app/",
+    demo_url: "https://mineral-map-nine.vercel.app/",
+    thumbnail_url: "/thumbnails/thumbnail-mineral-map.png",
+    screenshots: [],
+    target_roles: ["doctors"],
+    developer_name: "岩本 達也",
+    developer_specialty: "糖尿病内分泌代謝内科",
+    access_count: 0,
+  },
 ];
