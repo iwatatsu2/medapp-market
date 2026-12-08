@@ -37,7 +37,25 @@ const A = [
   ["morning-checker", "朝", "あさのしたく チェッカー", "あさのしたく、", "ひとりでできた！", ["イラストでチェック", "朝と夜", "きょうだいの分も"], "こどもの朝・夜の準備 ・ 無料", "#373d8a", ["morning-checker"]],
   ["hiragana-master", "あ", "ひらがなマスター", "あそんで、", "ひらがなを覚えよう。", ["ぼうけん", "ガチャ", "ずかん"], "楽しく遊んでひらがな学習 ・ 無料", "#9a3557", ["hiragana-master", "hiragana-master-2"]],
   ["mineral-map", "骨", "ミネラル・マップ", "Ca・Pは、", "3つの司令塔で動く。", ["FGF23", "PTH", "活性型ビタミンD"], "医療者向けの学習アプリ ・ 無料", "#2a3b4d", ["mineral-map", "mineral-map@980"]],
+  // ここから下はDB（Supabase）だけに載っているアプリ
+  ["psych-agitation", "穏", "不穏時対応ガイド", "夜間の不穏、", "3秒で確認。", ["不穏レベル別", "せん妄対応", "当直の味方"], "不穏時の対応ガイド ・ 無料", "#2a1f4d", ["psych-agitation", "psych-agitation@420"]],
+  ["glp1-tracker", "体", "GLP-1 Tracker", "体重と副作用、", "ひとつに記録。", ["体重グラフ", "副作用メモ", "注射部位"], "GLP-1製剤の記録アプリ ・ 無料", "#134e4a", ["MOCK_GLP1"]],
+  ["endo-compass-training", "診", "Endo Compass Training", "内分泌を、", "症例で診る。", ["救急と外来", "選びながら学ぶ", "医師向け"], "内分泌の症例トレーニング", "#3a1f2b", ["endo-compass-training@800", "endo-compass-training@1400"]],
+  ["ns-compass", "看", "Ns.Compass", "糖尿病・内分泌、", "今日から担当です。", ["6つの章", "対応フロー", "看護師向け"], "看護師のための病棟・外来ナビ ・ 無料", "#0f2a2a", ["ns-compass", "ns-compass@900"]],
+  ["drip-calculator", "滴", "Drip Calculator", "点滴の滴下を、", "音とリズムで。", ["滴下数を計算", "メトロノーム", "4本まで管理"], "点滴調整のサポートツール ・ 無料", "#123c6b", ["drip-calculator", "drip-calculator@420"]],
+  ["disaster-dm-care", "災", "災害時の糖尿病ケア", "発災、", "そのとき。", ["症例で練習", "備えチェックリスト", "施設研修"], "災害時の糖尿病ケア 研修パック ・ 無料資料あり", "#3d2a12", ["disaster-dm-care", "disaster-dm-care@1150"]],
+  ["dm-compass-training", "例", "DM Compass Training", "症例を、", "選びながら診る。", ["糖尿病の症例", "健診から外来まで", "医師向け"], "糖尿病の症例トレーニング", "#13284a", ["dm-compass-training@800", "dm-compass-training@1400"]],
+  ["hypo-school-kit", "手", "てあて連絡帳", "低血糖のとき、", "すぐ動ける大人に。", ["学校・園の先生へ", "4つの基本", "場面で練習"], "低血糖対応 研修キット ・ 無料資料あり", "#7a2e22", ["hypo-school-kit", "hypo-school-kit@1150"]],
 ];
+
+const MOCK_GLP1 = `<div class="mock" style="background:#f2f7f6;color:#123">
+  <div class="mh" style="background:#134e4a"><b>体</b>GLP-1 Tracker<small>体重・副作用・注射部位の記録</small></div>
+  <div class="mc" style="margin-top:12px"><i>今週の注射</i><b>済　12/6（土）おなか・右</b><span>次は 12/13（土）</span></div>
+  <div class="mc"><i>体重</i><b>72.4 kg　<span style="color:#0f766e">−0.6</span></b>
+    <svg viewBox="0 0 200 60" style="width:100%;height:60px"><polyline fill="none" stroke="#0f766e" stroke-width="3" points="0,10 30,14 60,18 90,22 120,30 150,34 180,40 200,44"/><g fill="#0f766e">${[0, 30, 60, 90, 120, 150, 180, 200].map((x, i) => `<circle cx="${x}" cy="${[10, 14, 18, 22, 30, 34, 40, 44][i]}" r="3"/>`).join("")}</g></svg></div>
+  <div class="mc"><i>副作用メモ</i><b>吐き気：軽い</b><span>食後に少し。2日でおさまった</span></div>
+  <div class="mc"><i>注射部位</i><b>おなか右 → 次はおなか左</b><span>同じ場所が続かないように</span></div>
+</div>`;
 
 const MOCK_ENDO = `<div class="mock">
   <div class="mh"><b>内</b>Endo Compass<small>内分泌負荷試験リファレンス</small></div>
@@ -49,6 +67,7 @@ const MOCK_ENDO = `<div class="mock">
 const W = 268; // スマホ画面の幅
 const scr = (spec) => {
   if (spec === "MOCK_ENDO") return MOCK_ENDO;
+  if (spec === "MOCK_GLP1") return MOCK_GLP1;
   const [name, off = 0] = spec.split("@");
   return `<img src="shots/${name}.png" style="margin-top:${-Math.round(off * W / 390)}px" alt="">`;
 };
