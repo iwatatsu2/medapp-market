@@ -34,6 +34,9 @@ for (const line of fs.readFileSync(path.join(DIR, "pairs.txt"), "utf8").trim().s
 const ILL = {};
 for (const [id, [a, b]] of Object.entries(PAIRS)) { ILL[a] = [id, 0]; ILL[b] = [id, 1]; }
 
+// 各アプリのアイコン（icons.mjs で公開サイトから取得）。無いアプリは漢字の印で代用
+const icon = (slug) => ["png", "svg"].map(e => `icons/${slug}.${e}`).find(f => fs.existsSync(path.join(DIR, f)));
+
 // 前の型（生成り地・明朝見出し・チップ・濃色帯・スマホ実画面）に、イラストを帯の主役として組み込む
 const html = (a, src) => {
   const max = Math.max(a.h1a.length, a.h1b.length);
@@ -48,12 +51,13 @@ body{width:1280px;height:720px}
 .ill{position:absolute;left:10px;top:0;width:540px;height:720px;background:url("${src}") center/cover}
 .ill:after{content:"";position:absolute;right:0;top:0;width:120px;height:100%;background:linear-gradient(90deg,transparent,${a.band})}
 .band:after{content:"";position:absolute;left:0;top:0;width:10px;height:100%;background:#b8892c}
-.copy{position:absolute;left:56px;top:70px;width:520px}
-.brand{display:flex;align-items:center;gap:14px;font-weight:900;font-size:${a.name.length > 12 ? 24 : 30}px;white-space:nowrap}
-.brand i{font-style:normal;flex:none;width:56px;height:56px;border:3px solid #b8892c;border-radius:12px;display:grid;place-items:center;color:#b8892c;font-size:30px;font-family:'Shippori Mincho'}
-h1{margin-top:34px;font-family:'Shippori Mincho',serif;font-weight:800;font-size:${fs1}px;line-height:1.3;white-space:nowrap}
+.copy{position:absolute;left:56px;top:52px;width:520px}
+.brand{display:flex;align-items:center;gap:20px;font-weight:900;font-size:${a.name.length > 12 ? 24 : 30}px;white-space:nowrap}
+.brand i{font-style:normal;flex:none;width:104px;height:104px;border-radius:24px;display:grid;place-items:center;color:#fff;background:${a.band};font-size:56px;font-family:'Shippori Mincho';box-shadow:0 6px 16px rgba(0,0,0,.18);overflow:hidden}
+.brand i img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin-top:28px;font-family:'Shippori Mincho',serif;font-weight:800;font-size:${fs1}px;line-height:1.3;white-space:nowrap}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,#f2c9b9 62%)}
-.chips{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;width:520px}
+.chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;width:520px}
 .chips b{border:2px solid ${a.band};border-radius:999px;padding:7px 15px;font-size:19px;white-space:nowrap}
 .foot{position:absolute;left:56px;bottom:48px;font-size:20px;font-weight:700;color:#5b6a62;white-space:nowrap}
 .phone{position:absolute;left:1000px;top:100px;width:250px;height:516px;border-radius:40px;background:#111;padding:9px;box-shadow:20px 30px 50px rgba(0,0,0,.5);transform:rotate(5deg)}
@@ -64,7 +68,7 @@ ${MOCK_CSS}
 <div class="wrap">
   <div class="band"><div class="ill"></div></div>
   <div class="copy">
-    <div class="brand"><i>${a.mark}</i>${a.name}</div>
+    <div class="brand"><i>${icon(a.slug) ? `<img src="${icon(a.slug)}" alt="">` : a.mark}</i>${a.name}</div>
     <h1>${a.h1a}<br><em>${a.h1b}</em></h1>
     <div class="chips">${a.chips.map(c => `<b>${c}</b>`).join("")}</div>
   </div>
