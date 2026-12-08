@@ -456,4 +456,22 @@ export const SEED_APPS: AppData[] = [
     developer_specialty: "糖尿病内分泌代謝内科",
     access_count: 0,
   },
+  {
+    id: "17",
+    slug: "vaccine-techo",
+    name: "おとなのワクチン手帳",
+    tagline: "打ったワクチンを記録して、次の時期に印でお知らせ",
+    description:
+      "大人のワクチンは、打っても記録がどこにも残らないことがあります。帯状疱疹・肺炎球菌・インフルエンザ・新型コロナ・RSウイルス・破傷風などを、自分の分も親の分もまとめて記録できる無料の手帳アプリ。生年月日から定期接種の年に印が出て、帯状疱疹の組換えワクチンを1回だけ打った人には2回目の時期を表示します。名前は入れず、記録はスマホの中だけに保存。印刷してお薬手帳にはさむこともできます。",
+    price: 0,
+    category: ["general-medicine", "geriatrics", "infectious-disease"],
+    app_url: "https://vaccine-techo.vercel.app/",
+    demo_url: "https://vaccine-techo.vercel.app/",
+    thumbnail_url: "/thumbnails/thumbnail-vaccine-techo.png",
+    screenshots: [],
+    target_roles: ["general"],
+    developer_name: "岩本 達也",
+    developer_specialty: "糖尿病内分泌代謝内科",
+    access_count: 0,
+  },
 ];
