@@ -119,7 +119,7 @@ export function CoverFlow() {
                     </span>
                   )}
                 </div>
-                <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-md border border-foreground bg-card transition-shadow duration-500 group-hover:shadow-pop">
+                <div className="relative mt-4 aspect-video overflow-hidden rounded-md border border-foreground bg-card transition-shadow duration-500 group-hover:shadow-pop">
                   {app.thumbnail_url ? (
                     <Image
                       src={app.thumbnail_url}

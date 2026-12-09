@@ -86,7 +86,7 @@ export function Hero() {
                 href={`/apps/${main.slug}`}
                 className="group relative z-10 block overflow-hidden rounded-md border border-foreground bg-card shadow-pop"
               >
-                <div className="relative aspect-[16/10]">
+                <div className="relative aspect-video">
                   <Image
                     src={main.thumbnail_url!}
                     alt={main.name}
@@ -106,7 +106,7 @@ export function Hero() {
                   href={`/apps/${sub1.slug}`}
                   className="absolute -right-2 -top-2 z-20 w-[38%] rotate-[5deg] overflow-hidden rounded-sm border border-foreground bg-card p-1.5 shadow-pop transition-transform duration-500 hover:rotate-0 sm:-right-6"
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-video">
                     <Image src={sub1.thumbnail_url!} alt={sub1.name} fill loading="eager" sizes="220px" className="object-cover" />
                   </div>
                 </Link>
@@ -116,7 +116,7 @@ export function Hero() {
                   href={`/apps/${sub2.slug}`}
                   className="absolute -bottom-1 right-6 z-20 w-[42%] -rotate-[4deg] overflow-hidden rounded-sm border border-foreground bg-card p-1.5 shadow-pop transition-transform duration-500 hover:rotate-0"
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-video">
                     <Image src={sub2.thumbnail_url!} alt={sub2.name} fill loading="eager" sizes="240px" className="object-cover" />
                   </div>
                 </Link>

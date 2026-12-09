@@ -57,7 +57,7 @@ export function AppCard({ app, featured = false }: AppCardProps) {
     <Link href={`/apps/${app.slug}`} className="group block h-full">
       <article className="flex h-full flex-col">
         <div
-          className={`relative overflow-hidden rounded-md border border-foreground bg-card transition-shadow duration-500 group-hover:shadow-pop ${featured ? "aspect-[16/10] lg:aspect-[16/9]" : "aspect-[16/10]"}`}
+          className={`relative overflow-hidden rounded-md border border-foreground bg-card transition-shadow duration-500 group-hover:shadow-pop aspect-video`}
         >
           {app.thumbnail_url && !broken ? (
             <Image
