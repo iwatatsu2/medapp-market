@@ -15,6 +15,7 @@ const v4 = fs.readFileSync(path.join(DIR, "../v4/make.mjs"), "utf8");
 const A = eval(v4.slice(v4.indexOf("const A = [") + 10, v4.indexOf("];\n\nconst MOCK") + 1))
   .map(([slug, mark, name, h1a, h1b, chips, foot, band, shots]) => ({ slug, mark, name, h1a, h1b, chips, foot, band, shot: shots[0] }));
 A.push({ slug: "vaccine-techo", mark: "防", name: "おとなのワクチン手帳", h1a: "打ったワクチン、", h1b: "次はいつ？", chips: ["接種を記録", "次の時期をお知らせ", "登録なし"], foot: "大人のワクチン記録 ・ 無料", band: "#6e1f2a", shot: "vaccine-techo" });
+A.push({ slug: "clinical-lab", mark: "診", name: "Dr.いわたつの臨床ラボ", h1a: "毎日引く道具を、", h1b: "ひとつの道具箱に。", chips: ["医師版・看護師版", "並びは自分好み", "無料デモあり"], foot: "医師・看護師の臨床の道具箱", band: "#0b5560", shot: "clinical-lab" });
 // 実画面の代わりに使うモック（v4と共通）
 const MOCK = new Function(v4.slice(v4.indexOf("const MOCK_GLP1"), v4.indexOf("const W = 268")) + "return { MOCK_GLP1, MOCK_ENDO };")();
 const W = 232; // スマホ画面の幅

@@ -32,3 +32,4 @@ hypo-school-kit https://hypo-school-kit.vercel.app/?utm_source=medapp&utm_medium
 psych-agitation https://psych-agitation.vercel.app
 mineral-map https://mineral-map-nine.vercel.app/
 vaccine-techo https://vaccine-techo.vercel.app/
+clinical-lab https://iwatatsu-clinical-lab.vercel.app/?utm_source=medapp&utm_medium=market
