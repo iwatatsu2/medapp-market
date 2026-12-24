@@ -47,7 +47,7 @@ export async function generateMetadata({
   return {
     title: `${app.name} | MedApp Market`,
     description: app.tagline,
-    alternates: { canonical: `/apps/${slug}` },
+    alternates: { canonical: `/apps/${encodeURIComponent(slug)}` },
   };
 }
 

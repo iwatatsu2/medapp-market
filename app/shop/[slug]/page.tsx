@@ -25,7 +25,7 @@ export async function generateMetadata({
   const product = data as Product;
   return {
     title: `${product.name} | ショップ | MedApp Market`,
-    alternates: { canonical: `/shop/${slug}` },
+    alternates: { canonical: `/shop/${encodeURIComponent(slug)}` },
   };
 }
 
