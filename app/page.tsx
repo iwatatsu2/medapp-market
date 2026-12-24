@@ -8,6 +8,7 @@ import { DeveloperCTA } from "@/components/developer-cta";
 import { AboutSection } from "@/components/about-section";
 import { Footer } from "@/components/footer";
 import { InstallGuide } from "@/components/install-guide";
+import { T1LabBand } from "@/components/t1lab-band";
 import { ReferrerWelcome } from "@/components/referrer-welcome";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function HomePage() {
         <ReferrerWelcome />
         <Hero />
         <MarqueeBand />
+        <T1LabBand />
         <CoverFlow />
         <AppGrid />
         <AboutSection />
