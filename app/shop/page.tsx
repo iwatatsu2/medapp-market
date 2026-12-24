@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "ショップ | MedApp Market",
+  description:
+    "インスリンキーホルダー・ケースなどのオリジナルグッズを紹介しています。",
+  alternates: { canonical: "/shop" },
+};
 
 export default async function ShopPage() {
   const supabase = await createClient();

@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "特定商取引法に基づく表記 | MedApp Market",
+  description:
+    "MedApp Marketの特定商取引法に基づく表記です。",
+  alternates: { canonical: "/tokushoho" },
+};
 
 export default function TokushohoPage() {
   return (

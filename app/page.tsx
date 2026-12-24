@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { CoverFlow } from "@/components/cover-flow";
@@ -8,6 +9,10 @@ import { AboutSection } from "@/components/about-section";
 import { Footer } from "@/components/footer";
 import { InstallGuide } from "@/components/install-guide";
 import { ReferrerWelcome } from "@/components/referrer-welcome";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (

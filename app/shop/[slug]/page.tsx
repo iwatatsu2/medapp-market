@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Package } from "lucide-react";
@@ -6,6 +7,27 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProductPurchaseButton } from "@/components/product-purchase-button";
 import type { Product } from "@/lib/types";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("products")
+    .select("*")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .single();
+  if (!data) return {};
+  const product = data as Product;
+  return {
+    title: `${product.name} | ショップ | MedApp Market`,
+    alternates: { canonical: `/shop/${slug}` },
+  };
+}
 
 export default async function ProductDetailPage({
   params,

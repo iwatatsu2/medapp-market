@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "お問い合わせ | MedApp Market",
+  description:
+    "MedApp Marketへのご質問・ご要望・不具合報告の窓口です。",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

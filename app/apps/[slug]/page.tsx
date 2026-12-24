@@ -1,3 +1,5 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,7 +16,7 @@ import { SEED_APPS } from "@/lib/seed-apps";
 import { getCategoryLabel } from "@/lib/category-utils";
 import { TRAINING_CASES } from "@/lib/training-cases";
 
-async function getApp(slug: string) {
+const getApp = cache(async (slug: string) => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("apps")
@@ -32,6 +34,21 @@ async function getApp(slug: string) {
   }
 
   return SEED_APPS.find((a) => a.slug === slug) ?? null;
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const app = await getApp(slug);
+  if (!app) return {};
+  return {
+    title: `${app.name} | MedApp Market`,
+    description: app.tagline,
+    alternates: { canonical: `/apps/${slug}` },
+  };
 }
 
 export default async function AppDetailPage({

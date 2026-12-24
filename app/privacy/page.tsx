@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "プライバシーポリシー | MedApp Market",
+  description:
+    "MedApp Marketで収集する情報、利用目的、第三者提供などの取り扱いについて。",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

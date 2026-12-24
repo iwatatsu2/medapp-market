@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "くらしのツール | MedApp Market",
   description:
     "医師の暮らしから生まれた便利ツール。子育て・生活に役立つWebアプリを無料で公開しています。",
+  alternates: { canonical: "/tools" },
 };
 
 export default async function ToolsPage() {

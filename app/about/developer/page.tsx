@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Dr. いわたつ | MedApp Market",
   description:
     "糖尿病・内分泌専門医 Dr. いわたつのプロフィール。医療アプリ・くらしのツールの開発者。",
+  alternates: { canonical: "/about/developer" },
 };
 
 const LINKS = [

@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "利用規約 | MedApp Market",
+  description:
+    "MedApp Marketの利用条件を定めた規約です。",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

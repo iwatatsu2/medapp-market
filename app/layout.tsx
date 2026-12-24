@@ -1,9 +1,11 @@
 import Script from "next/script";
 import type { Metadata } from "next";
 import { CookieConsent } from "@/components/cookie-consent";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "MedApp Market - 医療の現場から生まれたWebアプリマーケット",
   description:
     "医療の現場から生まれたWebアプリマーケット。臨床現場で本当に使えるツールを見つけよう。",

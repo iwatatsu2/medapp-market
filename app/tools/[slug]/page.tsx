@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: `${tool.name} | くらしのツール | MedApp Market`,
     description: tool.tagline,
+    alternates: { canonical: `/tools/${slug}` },
   };
 }
 

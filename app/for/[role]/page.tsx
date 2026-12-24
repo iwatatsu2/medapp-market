@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${roleData.label}向けアプリ | MedApp Market`,
     description: roleData.description,
+    alternates: { canonical: `/for/${role}` },
   };
 }
 
