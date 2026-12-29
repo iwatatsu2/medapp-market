@@ -6,7 +6,7 @@ import { useEffect, useSyncExternalStore } from "react";
 // 記事メディア（m3.com など）から来た医師を、トップで迷わせずに症例トレーニングへ案内する帯。
 // 判定は参照元のみ（セッション中は維持）。計測は iwt.track("referrer_welcome_*")。
 const SOURCES: { match: RegExp; key: string; label: string }[] = [
-  { match: /(^|\.)m3\.com$/, key: "m3", label: "m3.comの記事" },
+  { match: /(^|\.)m3\.com$/, key: "m3", label: "m3.com" },
 ];
 const CASE_URL =
   "https://dm-compass-training.vercel.app/case/kenshin-hba1c-87?utm_source=medapp&utm_medium=referral&utm_campaign=welcome-";
@@ -64,6 +64,13 @@ export function ReferrerWelcome() {
           >
             医師向けのツール一覧
           </Link>
+          <a
+            href={"https://driwatatsu-hp.vercel.app/m3?utm_source=medapp&utm_medium=referral&utm_campaign=welcome-" + src.key}
+            onClick={() => click("feature")}
+            className="rounded-full border border-white/30 px-5 py-2 text-[15px] text-white"
+          >
+            動画の一覧と講演の相談
+          </a>
         </div>
       </div>
     </section>
